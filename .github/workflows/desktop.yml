@@ -1,0 +1,67 @@
+name: Windows and Linux desktop
+
+on:
+  workflow_dispatch:
+  push:
+    paths: &desktop_paths
+      - "Desktop/**"
+      - "Profiles/GAPE.json"
+      - "Resources/AppIcon.png"
+      - "Sources/VibeController/Resources/Controllers/**"
+      - ".github/workflows/desktop.yml"
+  pull_request:
+    paths: *desktop_paths
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, rid: win-x64 }
+          - { os: ubuntu-24.04, rid: linux-x64 }
+          - { os: ubuntu-24.04-arm, rid: linux-arm64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet test Desktop/VibeController.Tests -c Release
+      - run: python Desktop/package.py ${{ matrix.rid }}
+      - name: Smoke test Windows archive
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Expand-Archive dist/VibeController-win-x64.zip -DestinationPath package
+          $app = Start-Process -FilePath .\package\VibeController\VibeController.exe -PassThru
+          try {
+            if (!$app.WaitForInputIdle(20000)) { throw "Startup timed out" }
+            Start-Sleep -Seconds 2
+            $app.Refresh()
+            if ($app.HasExited -or $app.MainWindowHandle -eq 0) { throw "Window not found" }
+          } finally {
+            if (!$app.HasExited) { $app.Kill() }
+          }
+      - name: Smoke test Linux archive
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth xdotool libxtst6 libice6 libsm6 libfontconfig1 libgl1 libxrandr2 libxi6 libxcursor1
+          tar xzf dist/VibeController-${{ matrix.rid }}.tar.gz
+          xvfb-run -a bash -ec '
+            ./VibeController/VibeController &
+            app=$!
+            trap "kill $app || true" EXIT
+            timeout 20 xdotool search --sync --onlyvisible --name "^Vibe Controller$"
+            kill -0 "$app"
+          '
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: VibeController-${{ matrix.rid }}
+          path: dist/VibeController-${{ matrix.rid }}.*
+          if-no-files-found: error

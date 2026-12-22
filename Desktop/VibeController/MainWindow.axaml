@@ -1,0 +1,138 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Vibe.MainWindow" Title="Vibe Controller" Icon="/AppIcon.png"
+        Width="1160" Height="770" MinWidth="880" MinHeight="560"
+        Background="#141619" Foreground="#F4F6FA" FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter"
+        WindowStartupLocation="CenterScreen">
+  <Window.Styles>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="7"/>
+      <Setter Property="Padding" Value="14,8"/>
+      <Setter Property="MinHeight" Value="40"/>
+    </Style>
+    <Style Selector="Button.binding">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Padding" Value="10,3"/>
+    </Style>
+    <Style Selector="Button.binding:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#33383F"/>
+    </Style>
+    <Style Selector="Button.binding.active /template/ ContentPresenter">
+      <Setter Property="Background" Value="#2359A5"/>
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="#ACB5C2"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="RadioButton.layer">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ContentPresenter Content="{TemplateBinding Content}" Background="{TemplateBinding Background}"
+                            CornerRadius="7" Padding="{TemplateBinding Padding}" VerticalContentAlignment="Center"/>
+        </ControlTemplate>
+      </Setter>
+      <Setter Property="Background" Value="#22262C"/>
+      <Setter Property="Padding" Value="14,8"/>
+      <Setter Property="MinHeight" Value="40"/>
+    </Style>
+    <Style Selector="RadioButton.layer:pointerover">
+      <Setter Property="Background" Value="#33383F"/>
+    </Style>
+    <Style Selector="RadioButton.layer:checked, RadioButton.layer.preview">
+      <Setter Property="Background" Value="#2359A5"/>
+    </Style>
+    <Style Selector="RadioButton.layer.temporary">
+      <Setter Property="Background" Value="#22262C"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="MinHeight" Value="40"/>
+      <Setter Property="CornerRadius" Value="7"/>
+    </Style>
+  </Window.Styles>
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Padding="22,14" BorderBrush="#282B31" BorderThickness="0,0,0,1">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+        <Image Source="/AppIcon.png" Width="40" Height="40"/>
+        <TextBlock Grid.Column="1" FontSize="21" FontWeight="SemiBold" Margin="11,0,0,0"
+                   VerticalAlignment="Center" Text="Vibe Controller"/>
+        <TextBlock Grid.Column="2" x:Name="Connection" Classes="muted" VerticalAlignment="Center"
+                   Margin="22,0" TextTrimming="CharacterEllipsis"/>
+        <ToggleSwitch Grid.Column="3" x:Name="EnabledSwitch" OnContent="Enabled" OffContent="Paused"
+                      IsChecked="True" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Background="#1C1F23" Padding="24,9">
+      <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+        <TextBlock x:Name="Status" Classes="muted" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,14,0"/>
+        <Button Grid.Column="1" x:Name="Import" Content="Import" Margin="0,0,8,0"/>
+        <Button Grid.Column="2" x:Name="Export" Content="Export" Margin="0,0,8,0"/>
+        <Button Grid.Column="3" x:Name="Reset" Content="Restore defaults"/>
+      </Grid>
+    </Border>
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <Grid Margin="24,16" RowDefinitions="Auto,*,Auto,Auto">
+        <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto" Margin="0,0,0,14">
+          <TextBlock Text="Controller map" VerticalAlignment="Center" FontSize="17" FontWeight="SemiBold"/>
+          <ComboBox Grid.Column="1" x:Name="Artwork" Margin="14,0" Width="143" SelectedIndex="0"
+                    AutomationProperties.Name="Controller artwork">
+            <ComboBoxItem>Automatic</ComboBoxItem>
+            <ComboBoxItem>Xbox</ComboBoxItem>
+            <ComboBoxItem>PlayStation</ComboBoxItem>
+          </ComboBox>
+          <Button Grid.Column="3" x:Name="Scope" Content="All apps" MaxWidth="160" Margin="0,0,14,0"/>
+          <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="4">
+            <RadioButton Classes="layer" x:Name="BaseLayer" Content="Default" IsChecked="True"/>
+            <RadioButton Classes="layer" x:Name="LeftLayer" Content="LB held"/>
+            <RadioButton Classes="layer" x:Name="RightLayer" Content="RB held"/>
+          </StackPanel>
+        </Grid>
+        <Border Grid.Row="1" x:Name="MapArea" Background="#22262C" CornerRadius="14" Padding="12,10" MinHeight="394">
+          <Grid ColumnDefinitions="175,*,175">
+            <UniformGrid x:Name="LeftLabels" Rows="9" Columns="1"/>
+            <Grid Grid.Column="1" RowDefinitions="*,Auto">
+              <Grid x:Name="Drawing" Background="Transparent">
+                <Image x:Name="ArtworkImage" Stretch="Uniform"/>
+              </Grid>
+              <TextBlock x:Name="HoverHint" Grid.Row="1" Classes="muted" HorizontalAlignment="Center"
+                         Margin="0,0,0,10" TextTrimming="CharacterEllipsis"/>
+            </Grid>
+            <UniformGrid Grid.Column="2" x:Name="RightLabels" Rows="9" Columns="1"/>
+          </Grid>
+        </Border>
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*" Margin="0,16,0,0">
+          <StackPanel Margin="0,0,22,0">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="Primary speed"/>
+              <TextBlock Grid.Column="1" Classes="muted" x:Name="PrimaryLabel"/>
+            </Grid>
+            <Slider x:Name="Primary" Minimum="100" Maximum="5000" AutomationProperties.Name="Primary speed"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Margin="11,0,11,0">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="Precision speed"/>
+              <TextBlock Grid.Column="1" Classes="muted" x:Name="PrecisionLabel"/>
+            </Grid>
+            <Slider x:Name="Precision" Minimum="50" Maximum="2500" AutomationProperties.Name="Precision speed"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Margin="22,0,0,0">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Text="Dead zone"/>
+              <TextBlock Grid.Column="1" Classes="muted" x:Name="DeadLabel"/>
+            </Grid>
+            <Slider x:Name="Dead" Minimum="0" Maximum="0.5" SmallChange=".01" AutomationProperties.Name="Dead zone"/>
+          </StackPanel>
+        </Grid>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="28">
+          <CheckBox x:Name="Swap" Content="Swap sticks"/>
+          <CheckBox x:Name="Accel" Content="Acceleration"/>
+          <CheckBox x:Name="Boost" Content="Flick boost"/>
+          <CheckBox x:Name="Rumble" Content="Vibration"/>
+          <TextBlock Classes="muted" x:Name="StickRoles" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Vibe</RootNamespace>
+    <AssemblyName>VibeController</AssemblyName>
+    <Version>0.1.0-preview.1</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.24" />
+    <!-- Use the SVG renderer built against Avalonia 11's SkiaSharp 2.88 ABI. -->
+    <PackageReference Include="Avalonia.Svg.Skia" Version="11.2.0.3" />
+    <PackageReference Include="SDL3-CS" Version="3.4.20" />
+    <PackageReference Include="SDL3-CS.Windows" Version="3.4.20" />
+    <PackageReference Include="SDL3-CS.Linux" Version="3.4.20" />
+    <PackageReference Include="SDL3-CS.MacOS" Version="3.4.20" Condition="$([MSBuild]::IsOSPlatform('OSX'))" />
+    <EmbeddedResource Include="../../Profiles/GAPE.json" LogicalName="GAPE.json" />
+    <AvaloniaResource Include="../../Resources/AppIcon.png" Link="AppIcon.png" />
+    <AvaloniaResource Include="../../Sources/VibeController/Resources/Controllers/*.svg" Link="Controllers/%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="VibeController.Tests" />
+  </ItemGroup>
+</Project>

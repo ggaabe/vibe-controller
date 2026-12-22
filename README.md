@@ -4,7 +4,9 @@
   <img src="Resources/AppIcon.png" alt="Vibe Controller app icon" width="180">
 </p>
 
-Vibe Controller is a native macOS app that turns an Xbox or PlayStation game controller into a desktop input device. Use the analog sticks as primary and precision cursors, map controller buttons to mouse actions or keyboard shortcuts, scroll and switch Spaces with the D-pad, and move seamlessly between nearby Macs with macOS Universal Control.
+Vibe Controller turns an Xbox or PlayStation game controller into a desktop input device. The native Mac app supports Universal Control between nearby Macs. A separate **[Windows and Linux preview](Desktop/README.md)** supports local desktop control, including dual-stick pointing, clicks, dragging, scrolling, keyboard shortcuts, modifier layers and a live, editable controller map.
+
+**[Download the Windows and Linux preview](https://github.com/ggaabe/vibe-controller/releases/tag/desktop-v0.1.0-preview.1)** for Windows x64, Linux x64 or Linux ARM64. See the [desktop setup guide](Desktop/README.md) for controls and Linux permissions. The instructions below are for **macOS**; the Apple driver installer and Mac profiles are not used by the desktop preview.
 
 The app automatically presents an Xbox or PlayStation-style live controller map, with native button names and a mappable DualSense/DualShock touchpad click. It also includes per-control and per-app remapping, adjustable cursor response, importable and exportable JSON profiles, input diagnostics, native Universal Control handoff, and an experimental network companion mode for Macs that cannot use Universal Control.
 
